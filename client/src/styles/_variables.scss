@@ -1,0 +1,26 @@
+$background: var(--theme_background, #f7f6f2);
+$surface: var(--theme_surface, #ffffff);
+$text: var(--theme_text, #252431);
+$text_secondary: var(--theme_text_secondary, #777582);
+$border: var(--theme_border, #e5e3eb);
+
+$primary: var(--theme_primary, #7864dc);
+$primary_hover: var(--theme_primary_hover, #6854cb);
+$primary_soft: var(--theme_surface_accent, #efebff);
+
+$danger: var(--theme_danger, #d44f65);
+$danger_soft: var(--theme_danger_soft, #fff0f3);
+
+$radius_sm: 10px;
+$radius_md: 16px;
+$radius_lg: 28px;
+
+$transition: 180ms ease;
+
+$font_family:
+    "Pretendard",
+    "Noto Sans KR",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;

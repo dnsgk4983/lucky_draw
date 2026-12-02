@@ -1,0 +1,174 @@
+.claim_ticket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 22px;
+    border: 1px solid var(--theme_border);
+    border-radius: 18px;
+    background: var(--theme_surface);
+    color: var(--theme_text);
+    text-align: center;
+
+    > button {
+        width: 100%;
+    }
+
+    p,
+    small {
+        margin: 0;
+        color: var(--theme_text_secondary);
+        font-size: 12px;
+        line-height: 1.8;
+        word-break: keep-all;
+    }
+}
+
+.claim_ticket_heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    svg {
+        color: var(--theme_primary);
+    }
+
+    strong {
+        font-size: 15px;
+        font-weight: 750;
+    }
+}
+
+.claim_qr_image {
+    display: block;
+    width: min(100%, 240px);
+    height: auto;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.claim_code_text {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--theme_border);
+    border-radius: 10px;
+    background: var(--theme_surface_secondary);
+    color: var(--theme_text);
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.claim_ticket_actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+
+    > button {
+        flex: 1;
+        min-width: 100px;
+    }
+}
+
+.claim_ticket_completed {
+    border-color: var(--theme_success);
+    background: var(--theme_success_soft);
+    color: var(--theme_success);
+}
+
+.claim_admin_panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    .event_detail_card_heading {
+        margin-bottom: 0;
+    }
+}
+
+.claim_admin_form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    label {
+        color: var(--theme_text);
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid var(--theme_border);
+        border-radius: 10px;
+        background: var(--theme_surface_secondary);
+        color: var(--theme_text);
+        font-family: inherit;
+        font-size: 13px;
+
+        &::placeholder {
+            color: var(--theme_text_secondary);
+        }
+
+        &:focus {
+            border-color: var(--theme_primary);
+            outline: 2px solid var(--theme_surface_accent);
+        }
+    }
+}
+
+.claim_admin_hint {
+    margin: 0;
+    color: var(--theme_text_secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.claim_error,
+.claim_success {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    font-size: 13px;
+    line-height: 1.7;
+
+    > svg {
+        flex-shrink: 0;
+    }
+}
+
+.claim_error {
+    background: var(--theme_danger_soft);
+    color: var(--theme_danger);
+}
+
+.claim_success {
+    background: var(--theme_success_soft);
+    color: var(--theme_success);
+
+    p {
+        margin: 4px 0 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .claim_ticket {
+        padding: 17px;
+    }
+
+    .claim_ticket_actions {
+        gap: 7px;
+    }
+}

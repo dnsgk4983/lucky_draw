@@ -1,0 +1,16 @@
+@mixin mobile {
+    @media (max-width: 760px) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (max-width: 1024px) {
+        @content;
+    }
+}
+
+@mixin focus_ring {
+    outline: 3px solid rgba(120, 100, 220, 0.28);
+    outline-offset: 3px;
+}

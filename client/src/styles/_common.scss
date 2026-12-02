@@ -1,0 +1,196 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.common_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: $radius_sm;
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        background $transition,
+        transform $transition,
+        box-shadow $transition;
+
+    > span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    &:focus-visible {
+        @include focus_ring;
+    }
+
+    &:disabled {
+        opacity: 0.55;
+    }
+}
+
+.common_button__primary {
+    background: $primary;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(120, 100, 220, 0.18);
+
+    &:hover:not(:disabled) {
+        background: $primary_hover;
+        box-shadow: 0 6px 18px rgba(120, 100, 220, 0.25);
+    }
+}
+
+.common_button__secondary {
+    background: $surface;
+    border-color: $border;
+    color: $text;
+
+    &:hover:not(:disabled) {
+        background: $primary_soft;
+    }
+}
+
+.common_button__danger {
+    background: $danger;
+    color: #ffffff;
+}
+
+.input_field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    > label {
+        color: $text;
+        font-size: 13px;
+        font-weight: 700;
+    }
+}
+
+.input_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 15px;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: $radius_sm;
+    transition:
+        border-color $transition,
+        box-shadow $transition;
+
+    &:focus-within {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba(120, 100, 220, 0.1);
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        height: 50px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: $text;
+        font-size: 14px;
+
+        &::placeholder {
+            color: #aaa7b4;
+        }
+    }
+}
+
+.input_icon {
+    flex-shrink: 0;
+    color: #9995a6;
+}
+
+.input_toggle {
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    background: transparent;
+    border: 0;
+    color: $text_secondary;
+
+    &:focus-visible {
+        @include focus_ring;
+    }
+}
+
+.form_error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+    background: $danger_soft;
+    border-radius: $radius_sm;
+    color: $danger;
+    font-size: 13px;
+    line-height: 1.6;
+
+    svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+}
+
+.button_spinner,
+.loading_spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner 0.75s linear infinite;
+}
+
+.loading_screen {
+    display: flex;
+    min-height: 100dvh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+    color: $primary;
+
+    p {
+        color: $text_secondary;
+        font-size: 14px;
+    }
+}
+
+.loading_spinner {
+    width: 32px;
+    height: 32px;
+}
+
+@keyframes spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .common_button {
+        transition: none;
+
+        &:hover:not(:disabled) {
+            transform: none;
+        }
+    }
+}
