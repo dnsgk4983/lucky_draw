@@ -1,7 +1,9 @@
+import Modal from "../components/common/modal.jsx";
 import ParticipantDrawLayer from "../components/participant/participant_draw_layer.jsx";
 import {
     useLayoutEffect,
-    useRef
+    useRef,
+    useState
 } from "react";
 
 import { useParams } from "react-router-dom";
@@ -9,7 +11,6 @@ import { useParams } from "react-router-dom";
 import {
     Sparkles,
     Ticket,
-    Users,
     Clock3,
     WifiOff,
     CircleAlert,
@@ -30,30 +31,59 @@ export default function ParticipantPage() {
     const { access_token } = useParams();
 
     const root_ref = useRef(null);
+    const [notice_choice, set_notice_choice] = useState(null);
+
+    const notice_open = notice_choice?.token === access_token
+        ? notice_choice.open
+        : true;
 
     const {
         draw_socket,
         event,
         participant,
-        connected_count,
         phase,
         message,
         busy,
         join
     } = use_participant(access_token);
 
+    const persistent_registration = ["preregister", "event_day"].includes(event?.registration_phase);
+    const is_preregistration = event?.registration_phase === "preregister";
+
+    const participant_number = participant?.participant_number;
+    const formatted_number = participant_number == null
+        ? ""
+        : String(participant_number).padStart(4, "0");
+
+    function set_notice_open(open) {
+        set_notice_choice({
+            token: access_token,
+            open
+        });
+    }
+
+    function confirm_join() {
+        if (phase === "ready" && !busy) {
+            join();
+        }
+    }
+
     useLayoutEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
         const context = gsap.context(() => {
             gsap.fromTo(
                 ".participant_content",
                 {
                     opacity: 0,
-                    y: 14
+                    y: 9
                 },
                 {
                     opacity: 1,
                     y: 0,
-                    duration: 0.45,
+                    duration: 0.35,
                     ease: "power3.out",
                     clearProps: "transform,opacity"
                 }
@@ -61,16 +91,36 @@ export default function ParticipantPage() {
 
             if (phase === "waiting") {
                 gsap.fromTo(
-                    ".participant_number",
+                    ".participant_ticket",
                     {
-                        scale: 0.92,
+                        opacity: 0,
+                        y: -10,
+                        scaleY: 0.94
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        scaleY: 1,
+                        transformOrigin: "top center",
+                        duration: 0.42,
+                        ease: "power2.out",
+                        clearProps: "transform,opacity,transformOrigin"
+                    }
+                );
+
+                gsap.fromTo(
+                    ".participant_number_digit",
+                    {
+                        y: -18,
                         opacity: 0
                     },
                     {
-                        scale: 1,
+                        y: 0,
                         opacity: 1,
-                        duration: 0.6,
-                        ease: "back.out(1.5)",
+                        duration: 0.43,
+                        delay: 0.14,
+                        stagger: 0.055,
+                        ease: "back.out(1.15)",
                         clearProps: "transform,opacity"
                     }
                 );
@@ -102,7 +152,7 @@ export default function ParticipantPage() {
                     <>
                         <div className="participant_status">
                             <span />
-                            참여 모집 중
+                            {is_preregistration ? "사전등록 중" : "참여 모집 중"}
                         </div>
 
                         <div className="participant_symbol">
@@ -167,10 +217,19 @@ export default function ParticipantPage() {
                                 <span>나의 참여 번호</span>
 
                                 <strong className="participant_number">
-                                    {String(
-                                        participant?.participant_number
-                                        || 0
-                                    ).padStart(4, "0")}
+                                    <span className="participant_number_readable">
+                                        {formatted_number || "—"}
+                                    </span>
+
+                                    {Array.from(formatted_number || "—", (digit, index) => (
+                                        <span
+                                            aria-hidden="true"
+                                            className="participant_number_digit"
+                                            key={index}
+                                        >
+                                            {digit}
+                                        </span>
+                                    ))}
                                 </strong>
 
                                 <div className="participant_ticket_confirm">
@@ -180,25 +239,25 @@ export default function ParticipantPage() {
                                 </div>
                             </div>
 
-                            <div className="participant_ticket_footer">
-                                GOOD LUCK TO YOU
-                            </div>
+                            <div
+                                className="participant_ticket_footer"
+                                aria-hidden="true"
+                            />
                         </div>
 
-                        <div className="participant_live_count">
-                            <Users size={18} />
+                        <div
+                            className="participant_action participant_action_waiting participant_waiting_state"
+                            role="status"
+                        >
+                            <span className="participant_live_dot" />
 
-                            <span>현재 연결된 참여자</span>
-
-                            <strong>
-                                {connected_count.toLocaleString()}명
-                            </strong>
+                            추첨 대기 중
                         </div>
 
-                        <p>
-                            추첨이 시작될 때까지
-                            <br />
-                            현재 화면을 유지해 주세요.
+                        <p className="participant_notice">
+                            {persistent_registration
+                                ? "등록은 유지돼요. 발표할 때 같은 브라우저에서 다시 확인해 주세요."
+                                : "브라우저 데이터를 지우지 말고 추첨까지 화면을 유지해 주세요."}
                         </p>
                     </>
                 );
@@ -302,30 +361,16 @@ export default function ParticipantPage() {
                     type="button"
                     className="participant_action"
                     disabled={busy}
-                    onClick={join}
+                    onClick={() => {
+                        set_notice_open(true);
+                    }}
                 >
                     {busy
                         ? "참여 등록 중..."
-                        : "이벤트 참여하기"}
+                        : is_preregistration ? "사전등록하기" : persistent_registration ? "대기번호 받기" : "이벤트 참여하기"}
 
                     <Sparkles size={19} />
                 </button>
-            );
-        }
-
-        if (phase === "waiting") {
-            return (
-                <>
-                    <div className="participant_action participant_action_waiting">
-                        <span className="participant_live_dot" />
-
-                        추첨 대기 중
-                    </div>
-
-                    <p className="participant_notice">
-                        화면을 닫으면 추첨 대상에서 제외될 수 있습니다.
-                    </p>
-                </>
             );
         }
 
@@ -363,6 +408,56 @@ export default function ParticipantPage() {
             ref={root_ref}
             className="participant_page"
         >
+            {phase === "ready" && notice_open && (
+                <Modal
+                    title="참여 전 꼭 확인해 주세요"
+                    on_close={() => {
+                        set_notice_open(false);
+                    }}
+                    busy={busy}
+                >
+                    <div className="participant_join_notice">
+                        <p className="participant_join_warning">
+                            브라우저 데이터를 삭제하면 대기번호를 복구할 수 없으며,
+                            이로 인한 참여 정보 삭제는 운영진이 책임지지 않습니다.
+                        </p>
+
+                        <ul>
+                            <li>참여 번호는 확인 버튼을 누른 뒤 발급됩니다.</li>
+                            <li>{persistent_registration
+                                ? "탭을 닫아도 자격이 유지돼요. 같은 브라우저에서 결과를 확인하세요."
+                                : "탭을 닫거나 연결이 끊기면 추첨 대상에서 제외될 수 있어요."}</li>
+                        </ul>
+
+                        <button
+                            className="participant_action"
+                            type="button"
+                            disabled={busy}
+                            aria-busy={busy}
+                            onClick={confirm_join}
+                        >
+                            {busy ? "참여 등록 중..." : "확인하고 참여하기"}
+
+                            {busy ? (
+                                <RefreshCw
+                                    className="participant_spin"
+                                    size={19}
+                                    aria-hidden="true"
+                                />
+                            ) : (
+                                <Sparkles size={19} aria-hidden="true" />
+                            )}
+                        </button>
+
+                        {message && (
+                            <p className="participant_join_error" role="alert">
+                                {message}
+                            </p>
+                        )}
+                    </div>
+                </Modal>
+            )}
+
             <div
                 className="participant_decoration participant_decoration_top"
                 aria-hidden="true"

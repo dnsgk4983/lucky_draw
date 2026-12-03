@@ -828,3 +828,86 @@ html[data-theme="dark"] {
 }
 
 /* LD_DARK_REFINEMENT_END */
+/* Inputs enclosed by a compound control share one surface and one focus state. */
+:root,
+:root[data-theme="dark"] {
+    color-scheme: light;
+
+    :is(.input_wrapper, .event_search) {
+        background: var(--theme_surface_secondary);
+        border-color: var(--theme_border);
+        box-shadow: none;
+
+        &:focus-within {
+            border-color: var(--theme_primary);
+        }
+
+        > input {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            outline: 0;
+            color: var(--theme_text);
+        }
+
+        > input:focus-visible {
+            outline: 0;
+        }
+    }
+
+    .status_badge {
+        background: var(--theme_surface_secondary);
+        color: var(--theme_text_secondary);
+    }
+
+    .status_badge__open {
+        background: var(--theme_success_soft);
+        color: var(--theme_success);
+    }
+
+    .status_badge__completed {
+        background: var(--theme_surface_accent);
+        color: var(--theme_primary_hover);
+    }
+
+    :is(.status_badge__drawing, .status_badge__countdown) {
+        background: var(--theme_warning_soft);
+        color: var(--theme_warning);
+    }
+
+    .status_badge__cancelled {
+        background: var(--theme_danger_soft);
+        color: var(--theme_danger);
+    }
+
+    .modal_panel {
+        border: 0;
+        border-radius: 16px;
+        overscroll-behavior: contain;
+        scrollbar-color: var(--theme_border) transparent;
+        scrollbar-width: thin;
+    }
+
+    .modal_header {
+        padding-block-end: 10px;
+        border-block-end: 0;
+    }
+
+    .modal_body {
+        padding-block-start: 14px;
+    }
+
+    .workspace_sidebar {
+        overflow-y: auto;
+        scrollbar-color: var(--theme_border) transparent;
+        scrollbar-width: thin;
+    }
+
+    :is(.modal_actions, .workspace_form) .common_button {
+        min-height: 42px;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}

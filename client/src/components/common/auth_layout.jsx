@@ -14,7 +14,8 @@ import {
 export default function AuthLayout({
     children,
     title,
-    description
+    description,
+    mode
 }) {
     const container_ref = useRef(null);
 
@@ -116,6 +117,7 @@ export default function AuthLayout({
                         lucky draw.
                     </div>
 
+                    <div className="auth_form_scene" key={mode}>
                     <header className="auth_heading">
                         <span className="auth_eyebrow">
                             ARTIST STUDIO
@@ -127,6 +129,7 @@ export default function AuthLayout({
                     </header>
 
                     {children}
+                    </div>
                 </div>
 
                 <footer className="auth_footer">

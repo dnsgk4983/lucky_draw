@@ -107,9 +107,12 @@ export default function DrawControls({
         draw?.status === "failed"
         && status === "closed";
 
+    const registration_phase = event.registration_phase ?? "live";
     const can_start =
         connected
-        && ["open", "closed"].includes(status)
+        && (registration_phase === "live"
+            ? ["open", "closed"].includes(status)
+            : registration_phase === "event_day" && status === "closed")
         && !busy;
 
     const seconds = Math.ceil(
@@ -395,7 +398,11 @@ export default function DrawControls({
                         <p className="draw_control_hint">
                             {status === "created"
                                 ? "참여 모집을 먼저 시작해 주세요."
-                                : "추첨을 시작하면 신규 참여가 자동으로 마감됩니다."}
+                                : registration_phase === "preregister"
+                                    ? "일요일 현장 접수로 전환한 뒤 모집을 마감해 주세요."
+                                    : registration_phase === "event_day"
+                                        ? (status === "closed" ? "등록한 사람은 탭을 닫았어도 추첨 대상입니다." : "현장 접수를 마감한 뒤 발표할 수 있어요.")
+                                        : "추첨을 시작하면 신규 참여가 자동으로 마감됩니다."}
                         </p>
                     </>
                 )}

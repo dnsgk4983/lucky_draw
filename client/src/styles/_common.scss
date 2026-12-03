@@ -24,12 +24,14 @@
         gap: 8px;
     }
 
-    &:hover:not(:disabled) {
-        transform: translateY(-2px);
+    @media (hover: hover) {
+        &:hover:not(:disabled) {
+            box-shadow: 0 4px 14px var(--theme_shadow);
+        }
     }
 
     &:active:not(:disabled) {
-        transform: translateY(0);
+        transform: scale(0.98);
     }
 
     &:focus-visible {

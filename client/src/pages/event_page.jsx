@@ -67,11 +67,12 @@ export default function EventPage({
         "closed"
     ].includes(event.status);
 
+    const persistent_registration = ["preregister", "event_day"].includes(event.registration_phase);
     const schedule_editable = [
         "created",
         "open",
         "closed"
-    ].includes(event.status);
+    ].includes(event.status) && (!persistent_registration || (event.registration_phase === "event_day" && event.status === "closed"));
 
     const can_open = [
         "created",
@@ -331,6 +332,7 @@ export default function EventPage({
 
                             <div className="event_detail_card_title">
                                 <h2>참여 모집 관리</h2>
+                                {persistent_registration && <p>{event.registration_phase === "preregister" ? "토요일 사전등록 · 종료 후 이벤트 수정에서 일요일 현장 접수로 전환해 주세요." : "일요일 현장 접수 · 기존 번호에 이어서 발급됩니다."}</p>}
 
                                 <p>참여 등록 가능 상태를 관리합니다.</p>
                             </div>

@@ -95,6 +95,7 @@ export function use_participant_draw(
                 );
             }
 
+            set_now(Date.now());
             set_state(payload);
 
             if (payload.event_status === "completed") {
@@ -196,10 +197,6 @@ export function use_participant_draw(
             3000
         );
 
-        const clock_timer = setInterval(() => {
-            set_now(Date.now());
-        }, 100);
-
         document.addEventListener(
             "visibilitychange",
             synchronize
@@ -211,7 +208,6 @@ export function use_participant_draw(
             disposed = true;
 
             clearInterval(sync_timer);
-            clearInterval(clock_timer);
 
             socket.off(
                 "draw_state",
@@ -243,6 +239,52 @@ export function use_participant_draw(
         event_id,
         enabled
     ]);
+
+    const clock_interval = !enabled || result
+        ? 0
+        : state?.event_status === "countdown"
+            ? 100
+            : state?.scheduled_at
+                ? 1000
+                : 0;
+
+    useEffect(() => {
+        if (!clock_interval) {
+            return;
+        }
+
+        let clock_timer = null;
+
+        function update_clock() {
+            set_now(Date.now());
+        }
+
+        function sync_clock() {
+            if (clock_timer !== null) {
+                clearInterval(clock_timer);
+                clock_timer = null;
+            }
+
+            if (document.visibilityState === "visible") {
+                update_clock();
+                clock_timer = setInterval(
+                    update_clock,
+                    clock_interval
+                );
+            }
+        }
+
+        document.addEventListener("visibilitychange", sync_clock);
+        sync_clock();
+
+        return () => {
+            if (clock_timer !== null) {
+                clearInterval(clock_timer);
+            }
+
+            document.removeEventListener("visibilitychange", sync_clock);
+        };
+    }, [clock_interval]);
 
     const server_now = now + offset;
 

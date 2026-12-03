@@ -15,7 +15,6 @@ import {
 
 import Button from "../components/common/button.jsx";
 import Input from "../components/common/input.jsx";
-import AuthLayout from "../components/common/auth_layout.jsx";
 
 import {
     use_auth_store
@@ -66,10 +65,7 @@ export default function LoginPage() {
     }
 
     return (
-        <AuthLayout
-            title="다시 만나서 반가워요."
-            description="작가 스튜디오에 로그인해 주세요."
-        >
+        <>
             <form
                 className="auth_form"
                 onSubmit={handle_submit}
@@ -128,6 +124,6 @@ export default function LoginPage() {
                     회원가입
                 </Link>
             </div>
-        </AuthLayout>
+        </>
     );
 }

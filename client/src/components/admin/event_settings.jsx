@@ -31,6 +31,7 @@ export default function EventSettings({
         event?.countdown_seconds || 10
     );
 
+    const [registration_phase, set_registration_phase] = useState(event?.registration_phase || "live");
     const [busy, set_busy] = useState(false);
     const [error, set_error] = useState("");
 
@@ -48,7 +49,8 @@ export default function EventSettings({
             title: title.trim(),
             description: description.trim(),
             winner_count: Number(winner_count),
-            countdown_seconds: Number(countdown_seconds)
+            countdown_seconds: Number(countdown_seconds),
+            registration_phase
         };
 
         try {
@@ -110,6 +112,22 @@ export default function EventSettings({
                     <small>
                         {description.length} / 1000
                     </small>
+                </label>
+
+                <label className="workspace_field">
+                    <span>접수 방식</span>
+                    <select value={registration_phase} onChange={(change) => set_registration_phase(change.target.value)}>
+                        {(!event || event.status === "created" || event.registration_phase === "live" || !event.registration_phase) &&
+                            <option value="live">실시간 · 접속자만 추첨</option>
+                        }
+                        {(!event || event.status === "created" || event.registration_phase === "preregister") &&
+                            <option value="preregister">토요일 · 사전등록</option>
+                        }
+                        {(!event || event.status === "created" || ["preregister", "event_day"].includes(event.registration_phase)) &&
+                            <option value="event_day">일요일 · 현장 접수</option>
+                        }
+                    </select>
+                    {registration_phase !== "live" && <p className="confirmation_text">같은 행사와 QR을 사용하면 토요일 번호 다음부터 이어서 발급돼요. 일요일에는 모집을 마감한 뒤 발표해 주세요.</p>}
                 </label>
 
                 <div className="form_columns">

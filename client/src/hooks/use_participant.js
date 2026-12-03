@@ -222,6 +222,7 @@ export function use_participant(access_token) {
                         title: response.participant.title,
                         description: response.participant.description,
                         status: response.participant.event_status,
+                        registration_phase: response.participant.registration_phase ?? previous?.registration_phase,
                         winner_count: response.participant.winner_count,
                         countdown_seconds:
                             response.participant.countdown_seconds

@@ -426,17 +426,7 @@ export default function DashboardPage() {
                             >
                                 전체 보기
                             </Button>
-                        ) : (
-                            <Button
-                                variant="secondary"
-                                loading={loading}
-                                onClick={load_events}
-                            >
-                                <RefreshCw size={16} />
-
-                                새로고침
-                            </Button>
-                        )}
+                        ) : null}
                     </header>
 
                     {active === "events" && (
@@ -470,6 +460,11 @@ export default function DashboardPage() {
                                 <option value="completed">추첨 완료</option>
                                 <option value="cancelled">취소됨</option>
                             </select>
+                            <Button variant="secondary" loading={loading} onClick={load_events}>
+                                <RefreshCw size={16} />
+                                새로고침
+                            </Button>
+
                         </div>
                     )}
 

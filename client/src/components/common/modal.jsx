@@ -66,11 +66,9 @@ export default function Modal({
 
             timeline.from(panel_ref.current, {
                 opacity: 0,
-                y: 12,
-                scale: 0.98,
                 duration: 0.28,
                 ease: "power3.out",
-                clearProps: "transform,opacity"
+                clearProps: "opacity"
             }, 0);
         });
 

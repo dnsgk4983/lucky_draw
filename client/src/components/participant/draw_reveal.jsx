@@ -9,12 +9,21 @@ import {
 } from "lucide-react";
 
 import gsap from "gsap";
+import Button from "../common/button.jsx";
 
 export default function DrawReveal({
     on_complete
 }) {
     const root_ref = useRef(null);
     const callback_ref = useRef(on_complete);
+    const completed_ref = useRef(false);
+
+    function finish() {
+        if (!completed_ref.current) {
+            completed_ref.current = true;
+            callback_ref.current();
+        }
+    }
 
     useLayoutEffect(() => {
         callback_ref.current = on_complete;
@@ -26,14 +35,14 @@ export default function DrawReveal({
                 "(prefers-reduced-motion: reduce)"
             ).matches
         ) {
-            callback_ref.current();
+            finish();
             return;
         }
 
         const context = gsap.context(() => {
             const timeline = gsap.timeline({
                 onComplete: () => {
-                    callback_ref.current();
+                    finish();
                 }
             });
 
@@ -145,6 +154,10 @@ export default function DrawReveal({
             <p>
                 추첨 결과를 공개합니다.
             </p>
+
+            <Button variant="secondary" onClick={finish}>
+                결과 바로 확인
+            </Button>
         </section>
     );
 }

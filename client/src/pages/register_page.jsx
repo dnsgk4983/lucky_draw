@@ -16,7 +16,6 @@ import {
 
 import Button from "../components/common/button.jsx";
 import Input from "../components/common/input.jsx";
-import AuthLayout from "../components/common/auth_layout.jsx";
 
 import {
     use_auth_store
@@ -102,10 +101,7 @@ export default function RegisterPage() {
     }
 
     return (
-        <AuthLayout
-            title="새로운 행운을 시작해요."
-            description="초대코드를 입력하고 작가 계정을 만들어 주세요."
-        >
+        <>
             <form
                 className="auth_form"
                 onSubmit={handle_submit}
@@ -196,6 +192,6 @@ export default function RegisterPage() {
                     로그인
                 </Link>
             </div>
-        </AuthLayout>
+        </>
     );
 }

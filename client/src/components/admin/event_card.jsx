@@ -1,7 +1,6 @@
 import React from "react";
 
 import {
-    CalendarDays,
     Trophy,
     Timer,
     ArrowUpRight
@@ -30,23 +29,13 @@ export default function EventCard({
     return (
         <article className="event_card">
             <div className="event_card_top">
-                <span className="event_card_symbol">
-                    <CalendarDays size={23} />
-                </span>
-
-                <span
-                    className={`status_badge status_badge__${event.status}`}
-                >
+                <div className="event_card_heading">
+                    <h3>{event.title}</h3>
+                    {event.description && <p>{event.description}</p>}
+                </div>
+                <span className={`status_badge status_badge__${event.status}`}>
                     {status_labels[event.status] || event.status}
                 </span>
-            </div>
-
-            <div className="event_card_heading">
-                <h3>{event.title}</h3>
-
-                <p>
-                    {event.description || "등록된 설명이 없습니다."}
-                </p>
             </div>
 
             <div className="event_card_metrics">
