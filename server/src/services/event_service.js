@@ -17,6 +17,12 @@ function validate_event(data) {
         data.description ?? ""
     ).trim();
 
+    const registration_phase = data.registration_phase ?? "live";
+
+    if (!["live", "preregister", "event_day"].includes(registration_phase)) {
+        throw create_error("올바른 접수 방식을 선택해 주세요.");
+    }
+
     const winner_count = Number(data.winner_count ?? 1);
 
     const countdown_seconds = Number(
@@ -59,7 +65,8 @@ function validate_event(data) {
         title,
         description,
         winner_count,
-        countdown_seconds
+        countdown_seconds,
+        registration_phase
     };
 }
 
@@ -147,6 +154,14 @@ export async function update_event(
         ...event,
         ...payload
     });
+
+    const current_phase = event.registration_phase ?? "live";
+    if (event.status !== "created" && (
+        (current_phase === "live") !== (values.registration_phase === "live")
+        || (current_phase === "event_day" && values.registration_phase === "preregister")
+    )) {
+        throw create_error("접수가 시작된 이벤트는 기존 접수 방식을 유지해야 합니다.", 409);
+    }
 
     const { data, error } = await supabase
         .from("events")

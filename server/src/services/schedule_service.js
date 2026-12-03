@@ -155,6 +155,11 @@ export async function update_schedule(
         );
     }
 
+    const phase = event.registration_phase ?? "live";
+    if (phase !== "live" && scheduled_at && (phase !== "event_day" || event.status !== "closed")) {
+        throw create_error("일요일 현장 접수를 마감한 뒤 발표를 예약해 주세요.", 409);
+    }
+
     let query = supabase
         .from("events")
         .update({

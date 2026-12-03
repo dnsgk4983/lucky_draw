@@ -157,7 +157,7 @@ export async function get_public_event(access_token) {
     const { data, error } = await supabase
         .from("events")
         .select(
-            "id,title,description,status,winner_count,countdown_seconds,disconnect_grace_seconds"
+            "id,title,description,status,winner_count,countdown_seconds,disconnect_grace_seconds,registration_phase"
         )
         .eq("access_token", access_token)
         .maybeSingle();
